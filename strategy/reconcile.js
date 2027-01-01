@@ -9,12 +9,12 @@ const N = SYMBOLS.length;
 const GRID = 1e6;
 const WINDOW = 504;
 const HORIZON = 13;
-const WHOLE = 135;
+const WHOLE = 143.8;
 const TRACKING = 102;
 const FACTOR = 0.65;
 const IMPACT = 95;
 const HEDGE = 0.09;
-const RATE = 0.00157;
+const RATE = 0.00123;
 const HISTORY = 60;
 const AIM = 0.091;
 // Guard rail for a single path. The rule limits the mean over all
@@ -144,7 +144,7 @@ function forecast({ reading, a, sigma, gap, pred, noise, factor }, tide, filtere
     sigma[i] = sqrt(0.55 * tide.own[i] + 0.45 * filtered.own[i]);
     gap[i] = clip(log(tide.own[i] / filtered.own[i]), 1.6);
     const drift = 0.34 * tide.drift[i] + 0.4 * currents.drift[i] + 0.26 * filtered.nextDrift[i];
-    const mixed = 0.91 * drift + 0.09 * signal.drift[i];
+    const mixed = 0.890 * drift + 0.09 * signal.drift[i];
     a[i] = mixed * exp(-0.035 * gap[i] - clip(0.45 * pulse[i], 0.55));
     a[i] += clip(-0.04 * pulse[i], 0.25) * sigma[i];
     const systematic = factor * pred.beta[i] * pred.beta[i];
